@@ -64,7 +64,6 @@ bash .claude/workflows/apify-research/run.sh "AI agent frameworks"
 | Workflow | What it does | Command |
 |----------|--------------|---------|
 | `apify-research` | Scrapes Reddit, Twitter, Google for any topic | `bash .claude/workflows/apify-research/run.sh "topic"` |
-| `newsletter-repurpose` | Scrapes AITX newsletter, generates social posts, saves to Notion | `bash .claude/workflows/newsletter-repurpose/run.sh` |
 
 ---
 
