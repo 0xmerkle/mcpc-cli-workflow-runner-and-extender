@@ -1,0 +1,18 @@
+# User-specific files
+.claude/settings.local.json
+.claude/settings.json
+
+# Temporary files
+*.log
+/tmp/
+.DS_Store
+
+# Runtime data (keep .gitkeep)
+.claude/tmp/*
+!.claude/tmp/.gitkeep
+.claude/errors/*
+!.claude/errors/.gitkeep
+
+# Node modules (if added)
+node_modules/
+.claude/cache/

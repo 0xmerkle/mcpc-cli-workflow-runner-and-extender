@@ -1,0 +1,24 @@
+{
+  "_comment": "Maps MCP sessions to localhost proxy ports. Managed by workflow-agent.",
+  "proxies": {
+    "apify": {
+      "port": 8083,
+      "url": "mcp.apify.com",
+      "created": "2026-01-29T00:00:00Z"
+    },
+    "notion": {
+      "port": 8087,
+      "url": "mcp.notion.com/mcp",
+      "created": "2026-01-31T00:50:55Z"
+    },
+    "canva": {
+      "port": 8082,
+      "url": "mcp.canva.com/mcp",
+      "created": "2026-01-30T00:00:00Z"
+    }
+  },
+  "port_range": {
+    "start": 8080,
+    "end": 8099
+  }
+}

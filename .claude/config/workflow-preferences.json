@@ -1,0 +1,40 @@
+{
+  "_comment": "Workflow-keyed configuration. Each workflow has its own settings. Managed by workflow-agent.",
+  "apify-research": {
+    "platforms": ["reddit", "twitter", "google"],
+    "reddit": {
+      "maxItems": 10,
+      "sort": "top"
+    },
+    "twitter": {
+      "maxItems": 20,
+      "sort": "Latest"
+    },
+    "google": {
+      "maxPagesPerQuery": 1
+    },
+    "output": {
+      "format": "json",
+      "destination": "stdout"
+    }
+  },
+  "destination_formats": {
+    "notion": {
+      "style": "structured_sections",
+      "include_raw": false,
+      "include_links": true
+    },
+    "email": {
+      "style": "executive_summary",
+      "max_length": 500
+    },
+    "google_docs": {
+      "style": "full_report",
+      "include_charts": true
+    },
+    "slack": {
+      "style": "brief_summary",
+      "include_links": true
+    }
+  }
+}

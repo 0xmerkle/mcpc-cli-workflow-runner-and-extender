@@ -1,0 +1,57 @@
+{
+  "_comment": "Index of workflow templates with selection criteria. Claude uses this to choose the right template.",
+  "templates": [
+    {
+      "file": "apify-actor.sh",
+      "name": "Apify Actor Workflow",
+      "description": "For workflows that call Apify actors (scrapers, crawlers, automation)",
+      "use_when": [
+        "User mentions scraping, crawling, or web data extraction",
+        "Workflow involves Apify actors (check actor store)",
+        "Long-running operations that need async start + polling",
+        "Multiple data sources need to be gathered in parallel"
+      ],
+      "dont_use_when": [
+        "Simple tool calls that return immediately",
+        "No Apify actors involved"
+      ],
+      "servers": ["@apify"],
+      "features": ["async", "polling", "parallel_start", "retry", "dry_run"]
+    },
+    {
+      "file": "mcp-tool-chain.sh",
+      "name": "MCP Tool Chain",
+      "description": "For simple sequential MCP tool calls that return results immediately",
+      "use_when": [
+        "Simple tool calls that return results immediately",
+        "Any MCP server (Notion, Slack, custom servers)",
+        "Operations don't need async polling",
+        "Single MCP server workflows"
+      ],
+      "dont_use_when": [
+        "Long-running Apify actors",
+        "Multiple independent data sources (use multi-server-pipeline)"
+      ],
+      "servers": ["any"],
+      "features": ["sequential", "retry", "dry_run"]
+    },
+    {
+      "file": "multi-server-pipeline.sh",
+      "name": "Multi-Server Pipeline",
+      "description": "For workflows spanning multiple MCP servers (e.g., scrape with Apify, save to Notion)",
+      "use_when": [
+        "Workflow spans multiple MCP servers",
+        "Data flows from one server to another",
+        "Examples: scrape with Apify then save to Notion",
+        "Need to coordinate across different services"
+      ],
+      "dont_use_when": [
+        "Single MCP server workflows",
+        "No data transformation between steps"
+      ],
+      "servers": ["multiple"],
+      "features": ["parallel_servers", "data_transform", "retry", "dry_run"]
+    }
+  ],
+  "default_template": "mcp-tool-chain.sh"
+}
